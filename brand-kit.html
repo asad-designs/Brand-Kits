@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brand Kit — Untitled Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF; --bg-soft: #FAFAFA;
+    --border: #EAEAEA; --border-strong: #D4D4D4;
+    --text: #0A0A0A; --text-2: #525252; --text-3: #8B8B8B; --text-4: #B8B8B8;
+    --hover: #F5F5F5; --active: #EFEFEF;
+    --conf-empty: #D4D4D4; --conf-weak: #F59E0B; --conf-strong: #10B981;
+    --do: #10B981; --dont: #EF4444;
+    --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text); background: var(--bg);
+    font-size: 14px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  input, textarea, select { font-family: inherit; color: inherit; }
+  textarea { resize: vertical; }
+
+  .app { display: flex; flex-direction: column; height: 100vh; }
+
+  /* TOP BAR */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; border-bottom: 1px solid var(--border);
+    flex-shrink: 0; height: 56px; background: var(--bg);
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .icon-btn {
+    width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: none; background: none;
+    border-radius: var(--radius-sm); color: var(--text-2);
+  }
+  .icon-btn:hover { background: var(--hover); color: var(--text); }
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-3);
+  }
+  .breadcrumb .sep { color: var(--text-4); }
+  .breadcrumb .current { color: var(--text); font-weight: 500; }
+  .save-status {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--text-3); font-size: 12px;
+  }
+  .save-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--conf-strong);
+  }
+  .save-dot.saving { background: var(--conf-weak); animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .cta {
+    background: var(--text); color: white;
+    padding: 8px 16px; border: none;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    transition: background 0.15s;
+  }
+  .cta:hover { background: #1F1F1F; }
+
+  .main { display: flex; flex: 1; overflow: hidden; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px; border-right: 1px solid var(--border);
+    padding: 32px 16px 24px; overflow-y: auto; flex-shrink: 0;
+    background: var(--bg);
+  }
+  .kit-name-wrap { margin-bottom: 28px; padding: 0 8px; }
+  .kit-name {
+    font-size: 22px; font-weight: 700;
+    border: none; background: none; width: 100%;
+    color: var(--text); padding: 4px 0;
+    border-bottom: 2px solid var(--text); outline: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-section-label {
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--text-4); padding: 0 12px;
+    margin: 16px 0 6px;
+  }
+  .nav-section-label:first-of-type { margin-top: 0; }
+  .nav { display: flex; flex-direction: column; gap: 1px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: var(--radius-sm);
+    color: var(--text-2); font-size: 13px;
+    border: none; background: none;
+    text-align: left; width: 100%;
+    transition: background 0.1s;
+  }
+  .nav-item:hover { background: var(--hover); }
+  .nav-item.active { background: var(--active); color: var(--text); font-weight: 500; }
+  .conf-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%; background: var(--conf-empty);
+    flex-shrink: 0; transition: background 0.3s;
+  }
+  .conf-dot.weak { background: var(--conf-weak); }
+  .conf-dot.strong { background: var(--conf-strong); }
+
+  /* CONTENT */
+  .content { flex: 1; overflow-y: auto; padding: 56px 64px 80px; }
+  .content-inner { max-width: 880px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fade 0.2s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .panel-header { margin-bottom: 40px; }
+  .panel-title {
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .panel-desc {
+    color: var(--text-3); font-size: 14px; max-width: 600px;
+  }
+
+  /* OVERVIEW */
+  .overview-hero {
+    padding: 32px;
+    background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+    border-radius: var(--radius-lg);
+    margin-bottom: 32px;
+  }
+  .overview-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .overview-hero p { color: var(--text-2); max-width: 540px; }
+  .overall-bar { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+  .overall-bar-label { font-size: 12px; color: var(--text-3); }
+  .overall-bar-track {
+    flex: 1; max-width: 280px;
+    height: 4px; background: var(--border);
+    border-radius: 2px; overflow: hidden;
+  }
+  .overall-bar-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, var(--conf-weak), var(--conf-strong));
+    transition: width 0.5s ease;
+  }
+  .overall-bar-value { font-size: 12px; font-weight: 500; color: var(--text); }
+
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  }
+  .overview-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px; cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+    background: var(--bg);
+  }
+  .overview-card:hover { border-color: var(--text-3); transform: translateY(-1px); }
+  .overview-card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .overview-card-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .overview-card-desc { font-size: 13px; color: var(--text-3); margin-bottom: 14px; min-height: 40px; }
+  .overview-card-bar { display: flex; align-items: center; gap: 10px; }
+  .conf-track {
+    flex: 1; height: 3px;
+    background: var(--border);
+    border-radius: 2px; overflow: hidden;
+  }
+  .conf-fill { height: 100%; width: 0%; background: var(--conf-empty); transition: width 0.4s, background 0.3s; }
+  .conf-fill.weak { background: var(--conf-weak); }
+  .conf-fill.strong { background: var(--conf-strong); }
+  .conf-label {
+    font-size: 11px; font-weight: 500; color: var(--text-3);
+    min-width: 50px; text-align: right;
+  }
+  .conf-label.weak { color: var(--conf-weak); }
+  .conf-label.strong { color: var(--conf-strong); }
+
+  /* GENERIC FIELDS */
+  .field { margin-bottom: 28px; }
+  .field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .field-help { font-size: 13px; color: var(--text-3); margin-bottom: 12px; }
+  .input, .textarea {
+    width: 100%; padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px; background: var(--bg);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none; line-height: 1.5;
+  }
+  .input:focus, .textarea:focus {
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px rgba(10,10,10,0.05);
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--text-4); }
+  .textarea { min-height: 100px; line-height: 1.6; }
+  .textarea.tall { min-height: 140px; }
+  .input-large { font-size: 16px; padding: 14px 18px; }
+
+  /* SECTION HEAD (used in multiple tabs) */
+  .section { margin-bottom: 36px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .section-title { font-size: 14px; font-weight: 600; }
+  .section-meta { font-size: 12px; color: var(--text-4); }
+  .section-help { font-size: 13px; color: var(--text-3); margin-bottom: 14px; }
+
+  /* CHIPS */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px; background: var(--bg);
+    color: var(--text-2);
+    transition: all 0.15s ease;
+    user-select: none; cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--text-3); color: var(--text); }
+  .chip.active { background: var(--text); color: white; border-color: var(--text); }
+  .chip.active:hover { background: #1F1F1F; }
+  .chip .chip-x {
+    display: inline-flex; margin-left: 2px; margin-right: -4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.15s, background 0.15s;
+    color: rgba(255,255,255,0.7);
+  }
+  .chip.active.custom:hover .chip-x { opacity: 1; }
+  .chip .chip-x:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  .custom-add { margin-top: 14px; }
+  .custom-add-input {
+    width: 100%; border: none;
+    border-bottom: 1px dashed var(--border-strong);
+    background: transparent;
+    padding: 8px 2px; font-size: 13px;
+    color: var(--text); outline: none;
+    transition: border-color 0.15s;
+  }
+  .custom-add-input::placeholder { color: var(--text-4); }
+  .custom-add-input:hover { border-bottom-color: var(--text-3); }
+  .custom-add-input:focus { border-bottom-color: var(--text); border-bottom-style: solid; }
+
+  /* CHIP COUNT */
+  .chip-count {
+    margin-top: 14px; font-size: 12px; color: var(--text-3);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chip-count strong { color: var(--text); font-weight: 600; }
+  .chip-count.ok strong { color: var(--conf-strong); }
+  .chip-count.warn strong { color: var(--conf-weak); }
+  .count-bar {
+    flex: 1; max-width: 120px; height: 3px;
+    background: var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .count-bar-fill { height: 100%; width: 0%; background: var(--conf-empty); transition: width 0.3s, background 0.3s; }
+  .count-bar-fill.weak { background: var(--conf-weak); }
+  .count-bar-fill.strong { background: var(--conf-strong); }
+
+  @keyframes chip-pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  .chip.just-added { animation: chip-pop 0.28s ease; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .color-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden; cursor: pointer;
+    transition: border-color 0.15s; background: var(--bg);
+  }
+  .color-card:hover { border-color: var(--text-3); }
+  .color-swatch { height: 84px; background: #F5F5F5; position: relative; }
+  .color-swatch input[type=color] {
+    opacity: 0; position: absolute; inset: 0;
+    width: 100%; height: 100%; cursor: pointer; border: none;
+  }
+  .color-meta { padding: 10px 12px; }
+  .color-name {
+    font-size: 13px; font-weight: 500;
+    border: none; background: none;
+    width: 100%; outline: none; padding: 0;
+  }
+  .color-hex {
+    font-size: 11px; color: var(--text-3); margin-top: 2px;
+    font-family: 'SF Mono', Monaco, monospace; text-transform: uppercase;
+  }
+  .color-card.empty { border-style: dashed; background: var(--bg-soft); }
+  .color-card.empty .color-swatch {
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-4);
+  }
+  .color-card.empty .color-meta { opacity: 0.6; }
+
+  /* TYPOGRAPHY */
+  .type-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px; margin-bottom: 8px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    cursor: pointer; transition: border-color 0.15s;
+    background: var(--bg); gap: 16px;
+  }
+  .type-card:hover { border-color: var(--text-3); }
+  .type-sample { color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .type-display { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+  .type-heading { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .type-subheading { font-size: 18px; font-weight: 600; }
+  .type-body { font-size: 15px; font-weight: 400; }
+  .type-caption { font-size: 12px; font-weight: 400; color: var(--text-3); }
+  .type-button { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+  .type-meta { color: var(--text-3); font-size: 12px; text-align: right; flex-shrink: 0; }
+  .type-meta strong { color: var(--text-2); font-weight: 500; }
+
+  /* LOGO */
+  .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .logo-slot {
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    position: relative; overflow: hidden;
+  }
+  .logo-slot:hover { border-color: var(--text); }
+  .logo-slot.bg-white { background: #FFFFFF; }
+  .logo-slot.bg-black { background: #0A0A0A; }
+  .logo-slot.bg-checker {
+    background-image:
+      linear-gradient(45deg, #F0F0F0 25%, transparent 25%),
+      linear-gradient(-45deg, #F0F0F0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #F0F0F0 75%),
+      linear-gradient(-45deg, transparent 75%, #F0F0F0 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    background-color: white;
+  }
+  .logo-slot-label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+  .logo-slot.bg-black .logo-slot-label { color: rgba(255,255,255,0.6); }
+  .logo-slot-sub { font-size: 11px; color: var(--text-4); margin-top: 2px; }
+  .logo-slot.bg-black .logo-slot-sub { color: rgba(255,255,255,0.4); }
+  .logo-slot-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%; background: rgba(0,0,0,0.04);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 8px; color: var(--text-3);
+  }
+  .logo-slot.bg-black .logo-slot-icon { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+
+  .logo-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .rule-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .rule-card-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .rule-card-desc { font-size: 12px; color: var(--text-3); margin-bottom: 12px; }
+  .rule-input { display: flex; align-items: center; gap: 8px; }
+  .rule-input input {
+    width: 80px; padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px; outline: none;
+  }
+  .rule-input span { font-size: 13px; color: var(--text-3); }
+
+  .donts-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dont-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 10px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px; color: var(--text-2);
+  }
+  .dont-chip svg { color: var(--dont); }
+
+  /* PHOTOGRAPHY MOODBOARD */
+  .moodboard {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .mood-tile {
+    aspect-ratio: 1; border-radius: var(--radius);
+    background: var(--bg-soft);
+    border: 1px dashed var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-4); overflow: hidden;
+    background-size: cover; background-position: center;
+  }
+  .mood-tile.has-image { border: 1px solid var(--border); }
+  .mood-add {
+    aspect-ratio: 1; border-radius: var(--radius);
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-soft);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer; color: var(--text-3); gap: 6px;
+    transition: all 0.15s;
+  }
+  .mood-add:hover { border-color: var(--text); color: var(--text); }
+  .mood-add-label { font-size: 11px; font-weight: 500; }
+
+  .chip-group { margin-bottom: 18px; }
+  .chip-group-label { display: block; font-size: 12px; font-weight: 500; color: var(--text-2); margin-bottom: 8px; }
+
+  /* TONE OF VOICE */
+  .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vocab-col {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .vocab-col-head {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; margin-bottom: 10px;
+  }
+  .vocab-col-head .badge {
+    width: 16px; height: 16px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .badge.do { background: rgba(16,185,129,0.15); color: var(--do); }
+  .badge.dont { background: rgba(239,68,68,0.15); color: var(--dont); }
+  .vocab-tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; }
+  .vocab-tag {
+    padding: 4px 10px; background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px; font-size: 12px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .vocab-tag .x { color: var(--text-4); cursor: pointer; }
+  .vocab-input {
+    margin-top: 10px; width: 100%;
+    padding: 6px 10px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 12px; outline: none;
+    background: transparent;
+  }
+  .vocab-input:focus { border-color: var(--text); border-style: solid; }
+
+  .sample-phrases { display: flex; flex-direction: column; gap: 8px; }
+  .sample-phrase { display: flex; align-items: center; gap: 10px; }
+  .sample-phrase-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: var(--text-3);
+    flex-shrink: 0;
+  }
+
+  /* DO'S & DON'TS */
+  .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filter-chip {
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px; background: var(--bg);
+    color: var(--text-2);
+  }
+  .filter-chip.active { background: var(--text); color: white; border-color: var(--text); }
+
+  .rule-builder { display: flex; flex-direction: column; gap: 8px; }
+  .rule-row {
+    display: flex; gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden; background: var(--bg);
+  }
+  .rule-row .rule-strip { width: 4px; background: var(--do); flex-shrink: 0; }
+  .rule-row.dont .rule-strip { background: var(--dont); }
+  .rule-row-body {
+    flex: 1; padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .rule-type-select {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px 8px; font-size: 12px;
+    font-weight: 500; background: var(--bg);
+    outline: none;
+  }
+  .rule-type-select.do { color: var(--do); border-color: rgba(16,185,129,0.25); background: rgba(16,185,129,0.04); }
+  .rule-type-select.dont { color: var(--dont); border-color: rgba(239,68,68,0.25); background: rgba(239,68,68,0.04); }
+  .rule-cat {
+    padding: 3px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 500;
+    background: var(--bg-soft);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+  }
+  .rule-text { flex: 1; border: none; background: none; outline: none; font-size: 13px; }
+
+  .add-btn {
+    width: 100%; padding: 10px;
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-soft);
+    color: var(--text-2);
+    border-radius: var(--radius);
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.15s;
+    margin-top: 8px;
+  }
+  .add-btn:hover { border-color: var(--text); color: var(--text); }
+  .ghost-btn {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    background: var(--bg); color: var(--text);
+    border-radius: var(--radius-sm);
+    font-size: 12px; font-weight: 500;
+  }
+  .ghost-btn:hover { background: var(--hover); }
+
+  /* SPACING & LAYOUT — visual presets */
+  .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .preset-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .preset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative;
+  }
+  .preset:hover { border-color: var(--text-3); transform: translateY(-1px); }
+  .preset.active {
+    border-color: var(--text);
+    box-shadow: 0 0 0 1px var(--text);
+  }
+  .preset-thumb {
+    height: 80px;
+    background: var(--bg-soft);
+    border-radius: var(--radius-sm);
+    overflow: hidden; position: relative;
+    border: 1px solid var(--border);
+  }
+  .preset-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .preset-desc { font-size: 11px; color: var(--text-3); line-height: 1.4; }
+
+  .lyt {
+    width: 100%; height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center; justify-content: center;
+  }
+  .lyt-bar { background: #0A0A0A; border-radius: 1px; }
+  .lyt-bar.muted { background: var(--text-4); }
+
+  .lyt.centered { padding: 14px; flex-direction: column; gap: 4px; }
+  .lyt.centered .b1 { width: 50%; height: 4px; background: var(--text-4); border-radius: 1px; }
+  .lyt.centered .b2 { width: 38%; height: 3px; background: var(--text-4); border-radius: 1px; }
+  .lyt.centered .b3 { width: 30%; height: 8px; margin-top: 4px; background: #0A0A0A; border-radius: 1px; }
+
+  .lyt.left { padding: 14px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .lyt.left .b1 { width: 70%; height: 4px; background: var(--text-4); border-radius: 1px; }
+  .lyt.left .b2 { width: 60%; height: 3px; background: var(--text-4); border-radius: 1px; }
+  .lyt.left .b3 { width: 50%; height: 3px; background: var(--text-4); border-radius: 1px; }
+  .lyt.left .b4 { width: 30%; height: 7px; margin-top: 4px; background: #0A0A0A; border-radius: 1px; }
+
+  .lyt.dynamic { padding: 8px; }
+  .lyt.dynamic .ds { position: absolute; background: var(--text-4); border-radius: 1px; }
+  .lyt.dynamic .d1 { top: 14px; left: 12px; width: 30%; height: 18px; transform: rotate(-3deg); background: #0A0A0A; }
+  .lyt.dynamic .d2 { top: 38px; left: 35%; width: 35%; height: 6px; }
+  .lyt.dynamic .d3 { bottom: 16px; right: 12px; width: 28%; height: 6px; transform: rotate(2deg); }
+
+  .lyt.editorial { padding: 10px; gap: 6px; align-items: stretch; }
+  .lyt.editorial .col { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .lyt.editorial .l { height: 2px; background: var(--text-4); border-radius: 1px; }
+  .lyt.editorial .l.full { width: 100%; }
+  .lyt.editorial .l.short { width: 70%; }
+  .lyt.editorial .h { height: 5px; background: #0A0A0A; width: 80%; margin-bottom: 3px; border-radius: 1px; }
+
+  .lyt.minimal .dot { width: 14px; height: 14px; border-radius: 50%; background: #0A0A0A; }
+
+  .lyt.dense { padding: 6px; gap: 2px; flex-wrap: wrap; align-content: flex-start; }
+  .lyt.dense .b { background: var(--text-4); border-radius: 1px; }
+  .lyt.dense .b1 { width: 100%; height: 4px; background: #0A0A0A; }
+  .lyt.dense .b2 { width: 60%; height: 3px; }
+  .lyt.dense .b3 { width: 38%; height: 3px; }
+  .lyt.dense .b4 { width: 100%; height: 2px; }
+  .lyt.dense .b5 { width: 80%; height: 2px; }
+  .lyt.dense .b6 { width: 100%; height: 2px; }
+  .lyt.dense .b7 { width: 70%; height: 2px; }
+  .lyt.dense .b8 { width: 90%; height: 2px; }
+  .lyt.dense .b9 { width: 50%; height: 2px; }
+  .lyt.dense .b10 { width: 100%; height: 2px; }
+  .lyt.dense .b11 { width: 60%; height: 2px; }
+
+  .lyt.ws { padding: 0; }
+  .lyt.ws .inner { background: var(--text); }
+  .lyt.ws.gen .inner { width: 30%; height: 30%; }
+  .lyt.ws.bal .inner { width: 60%; height: 60%; }
+  .lyt.ws.tight .inner { width: 88%; height: 88%; }
+
+  .lyt.full-bleed { padding: 0; background: #0A0A0A; }
+  .lyt.hero { padding: 0; flex-direction: column; align-items: stretch; }
+  .lyt.hero .img { flex: 2; background: #0A0A0A; }
+  .lyt.hero .txt { flex: 1; padding: 6px; display: flex; flex-direction: column; gap: 3px; justify-content: center; }
+  .lyt.hero .txt .b { height: 2px; background: var(--text-4); border-radius: 1px; }
+  .lyt.hero .txt .b1 { width: 70%; }
+  .lyt.hero .txt .b2 { width: 50%; }
+
+  .lyt.image-cap { gap: 6px; padding: 8px; align-items: center; }
+  .lyt.image-cap .img { width: 36%; height: 70%; background: #0A0A0A; border-radius: 2px; flex-shrink: 0; }
+  .lyt.image-cap .text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .lyt.image-cap .text .b { height: 2px; background: var(--text-4); border-radius: 1px; }
+  .lyt.image-cap .text .b1 { width: 90%; }
+  .lyt.image-cap .text .b2 { width: 70%; }
+  .lyt.image-cap .text .b3 { width: 50%; }
+
+  .lyt.stacked { padding: 8px; flex-direction: column; gap: 5px; align-items: stretch; }
+  .lyt.stacked .blk { background: var(--text-4); border-radius: 2px; height: 14px; }
+  .lyt.stacked .blk.dark { background: #0A0A0A; }
+
+  .lyt.grid { padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .lyt.grid .cell { background: var(--text-4); border-radius: 2px; }
+  .lyt.grid .cell.dark { background: #0A0A0A; }
+
+  .lyt.split { padding: 0; }
+  .lyt.split .left { width: 50%; height: 100%; background: #0A0A0A; }
+  .lyt.split .right { width: 50%; height: 100%; display: flex; flex-direction: column; gap: 3px; padding: 10px; justify-content: center; }
+  .lyt.split .right .b { height: 2px; background: var(--text-4); border-radius: 1px; }
+  .lyt.split .right .b1 { width: 80%; }
+  .lyt.split .right .b2 { width: 60%; }
+
+  .lyt.quote { padding: 14px; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .lyt.quote .mark { font-size: 22px; color: #0A0A0A; line-height: 0.6; font-weight: 700; }
+  .lyt.quote .b { height: 3px; background: #0A0A0A; border-radius: 1px; }
+  .lyt.quote .b1 { width: 80%; }
+  .lyt.quote .b2 { width: 60%; }
+  .lyt.quote .b3 { width: 40%; height: 2px; background: var(--text-4); margin-top: 3px; }
+
+  .lyt.framed { padding: 6px; }
+  .lyt.framed .frame { width: 100%; height: 100%; border: 1px solid var(--text); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; }
+  .lyt.framed .frame .b { height: 3px; background: #0A0A0A; border-radius: 1px; }
+  .lyt.framed .frame .b1 { width: 50%; }
+  .lyt.framed .frame .b2 { width: 35%; height: 2px; background: var(--text-4); }
+
+  .preset .check {
+    position: absolute; top: 22px; right: 22px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    color: white; transition: all 0.15s;
+    z-index: 1;
+  }
+  .preset.multi.active .check { background: var(--text); border-color: var(--text); }
+  .preset .check svg { opacity: 0; transition: opacity 0.15s; }
+  .preset.multi.active .check svg { opacity: 1; }
+  .preset:not(.multi) .check { display: none; }
+
+  /* PERSONA */
+  .persona-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px; margin-bottom: 16px;
+  }
+  .persona-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* PREVIEW RAIL (spacing tab) */
+  .preview-rail {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .preview-rail-head {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--text-3); margin-bottom: 8px;
+  }
+  .preview-rail-text { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+  .preview-rail-text strong { color: var(--text); font-weight: 600; }
+
+  /* MISC */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #E0E0E0; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C0C0C0; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" title="Back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="breadcrumb">
+        <span>Brand Kits</span>
+        <span class="sep">/</span>
+        <span class="current" id="bc-name">Untitled Kit</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="save-status">
+        <span class="save-dot" id="save-dot"></span>
+        <span id="save-text">Saved</span>
+      </div>
+      <button class="cta">Save Brand Kit</button>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <aside class="sidebar">
+      <div class="kit-name-wrap">
+        <input class="kit-name" id="kit-name" placeholder="Untitled Kit" value="Untitled Kit" />
+      </div>
+
+      <div class="nav-section-label">Discover</div>
+      <nav class="nav">
+        <button class="nav-item active" data-tab="overview"><span class="conf-dot" data-tab-dot="overview"></span>Overview</button>
+      </nav>
+
+      <div class="nav-section-label">Brand</div>
+      <nav class="nav">
+        <button class="nav-item" data-tab="mission"><span class="conf-dot" data-tab-dot="mission"></span>Mission</button>
+        <button class="nav-item" data-tab="tone"><span class="conf-dot" data-tab-dot="tone"></span>Tone of voice</button>
+      </nav>
+
+      <div class="nav-section-label">Visual identity</div>
+      <nav class="nav">
+        <button class="nav-item" data-tab="colors"><span class="conf-dot" data-tab-dot="colors"></span>Colors</button>
+        <button class="nav-item" data-tab="typography"><span class="conf-dot" data-tab-dot="typography"></span>Typography</button>
+        <button class="nav-item" data-tab="logo"><span class="conf-dot" data-tab-dot="logo"></span>Logo</button>
+        <button class="nav-item" data-tab="photography"><span class="conf-dot" data-tab-dot="photography"></span>Photography</button>
+        <button class="nav-item" data-tab="layout"><span class="conf-dot" data-tab-dot="layout"></span>Spacing &amp; Layout</button>
+      </nav>
+
+      <div class="nav-section-label">Guidelines</div>
+      <nav class="nav">
+        <button class="nav-item" data-tab="rules"><span class="conf-dot" data-tab-dot="rules"></span>Do's &amp; Don'ts</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner">
+
+        <!-- OVERVIEW -->
+        <section class="tab-panel active" data-panel="overview">
+          <div class="overview-hero">
+            <h2>Train an agent on your brand.</h2>
+            <p>Every detail you add here teaches the agent how to generate on-brand assets — from images to copy. The more confident the agent, the better the output.</p>
+            <div class="overall-bar">
+              <span class="overall-bar-label">Brand confidence</span>
+              <div class="overall-bar-track"><div class="overall-bar-fill" id="overall-fill"></div></div>
+              <span class="overall-bar-value" id="overall-value">0%</span>
+            </div>
+          </div>
+
+          <div class="overview-grid" id="overview-grid">
+            <div class="overview-card" data-goto="mission" data-card="mission">
+              <div class="overview-card-head"><span class="overview-card-title">Mission</span></div>
+              <p class="overview-card-desc">The brand's reason for existing and the principles guiding it.</p>
+              <div class="overview-card-bar">
+                <div class="conf-track"><div class="conf-fill"></div></div>
+                <span class="conf-label">Empty</span>
+              </div>
+            </div>
+            <div class="overview-card" data-goto="tone" data-card="tone">
+              <div class="overview-card-head"><span class="overview-card-title">Tone of voice</span></div>
+              <p class="overview-card-desc">How the brand sounds — words, energy, rhythm.</p>
+              <div class="overview-card-bar"><div class="conf-track"><div class="conf-fill"></div></div><span class="conf-label">Empty</span></div>
+            </div>
+            <div class="overview-card" data-goto="colors" data-card="colors">
+              <div class="overview-card-head"><span class="overview-card-title">Colors</span></div>
+              <p class="overview-card-desc">Brand palette — primary, secondary, accents and neutrals.</p>
+              <div class="overview-card-bar"><div class="conf-track"><div class="conf-fill"></div></div><span class="conf-label">Empty</span></div>
+            </div>
+            <div class="overview-card" data-goto="typography" data-card="typography">
+              <div class="overview-card-head"><span class="overview-card-title">Typography</span></div>
+              <p class="overview-card-desc">Type system covering display, body, and UI styles.</p>
+              <div class="overview-card-bar"><div class="conf-track"><div class="conf-fill"></div></div><span class="conf-label">Empty</span></div>
+            </div>
+            <div class="overview-card" data-goto="logo" data-card="logo">
+              <div class="overview-card-head"><span class="overview-card-title">Logo</span></div>
+              <p class="overview-card-desc">Logo variants, clearspace, and minimum sizes.</p>
+              <div class="overview-card-bar"><div class="conf-track"><div class="conf-fill"></div></div><span class="conf-label">Empty</span></div>
+            </div>
+            <div class="overview-card" data-goto="photography" data-card="photography">
+              <div class="overview-card-head"><span class="overview-card-title">Photography</span></div>
+              <p class="overview-card-desc">Visual references, lighting, mood, and subject matter.</p>
+              <div class="overview-card-bar"><div class="conf-track"><div class="conf-fill"></div></div><span class="conf-label">Empty</span></div>
+            </div>
+            <div class="overview-card" data-goto="layout" data-card="layout">
+              <div class="overview-card-head"><span class="overview-card-title">Spacing &amp; Layout</span></div>
+              <p class="overview-card-desc">How visuals are composed across every asset format.</p>
+              <div class="overview-card-bar"><div class="conf-track"><div class="conf-fill"></div></div><span class="conf-label">Empty</span></div>
+            </div>
+            <div class="overview-card" data-goto="rules" data-card="rules">
+              <div class="overview-card-head"><span class="overview-card-title">Do's &amp; Don'ts</span></div>
+              <p class="overview-card-desc">Hard rules the agent should always or never follow.</p>
+              <div class="overview-card-bar"><div class="conf-track"><div class="conf-fill"></div></div><span class="conf-label">Empty</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MISSION -->
+        <section class="tab-panel" data-panel="mission">
+          <div class="panel-header">
+            <h1 class="panel-title">Mission</h1>
+            <p class="panel-desc">What the brand stands for. Anchors every asset the agent creates.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Mission</label>
+            <p class="field-help">Why the brand exists — and what it does to get there.</p>
+            <textarea class="textarea tall" id="f-mission" placeholder="We believe great storytelling shouldn't require a Hollywood budget. We put cinematic tools in the hands of one-person teams — so the next great film comes from a kitchen table, not a backlot."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Values</label>
+            <p class="field-help">Pick 3–5. Real trade-offs, not virtues — they tell the agent what to choose when forced to pick.</p>
+
+            <div class="chip-row" id="value-chips">
+              <span class="chip" data-value="Craft over speed">Craft over speed</span>
+              <span class="chip active" data-value="Honest defaults">Honest defaults</span>
+              <span class="chip" data-value="Ship over polish">Ship over polish</span>
+              <span class="chip" data-value="Beautifully practical">Beautifully practical</span>
+              <span class="chip active" data-value="Quiet confidence">Quiet confidence</span>
+              <span class="chip" data-value="Show your work">Show your work</span>
+              <span class="chip" data-value="Substance over hype">Substance over hype</span>
+              <span class="chip" data-value="Calm by design">Calm by design</span>
+              <span class="chip" data-value="Less, but better">Less, but better</span>
+              <span class="chip" data-value="Built in public">Built in public</span>
+              <span class="chip" data-value="Default to clarity">Default to clarity</span>
+              <span class="chip" data-value="Done beats perfect">Done beats perfect</span>
+              <span class="chip" data-value="Boring tech, loud results">Boring tech, loud results</span>
+              <span class="chip" data-value="Earned trust">Earned trust</span>
+              <span class="chip" data-value="Opinionated, not rigid">Opinionated, not rigid</span>
+              <span class="chip" data-value="Curiosity over certainty">Curiosity over certainty</span>
+              <span class="chip" data-value="Direct over diplomatic">Direct over diplomatic</span>
+              <span class="chip" data-value="Make it feel inevitable">Make it feel inevitable</span>
+            </div>
+
+            <div class="custom-add">
+              <input class="custom-add-input" id="custom-input" placeholder="Or type your own and press Enter" autocomplete="off" />
+            </div>
+
+            <div class="chip-count" id="value-count-row">
+              <span><strong id="value-count-num">2</strong> selected</span>
+              <div class="count-bar"><div class="count-bar-fill" id="value-count-fill"></div></div>
+              <span id="value-count-msg">Pick at least 1 more</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TONE OF VOICE -->
+        <section class="tab-panel" data-panel="tone">
+          <div class="panel-header">
+            <h1 class="panel-title">Tone of voice</h1>
+            <p class="panel-desc">How the brand sounds across every word it writes.</p>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Personality</span><span class="section-meta">Pick 3</span></div>
+            <div class="chip-row" id="tone-chips">
+              <span class="chip active">Confident</span>
+              <span class="chip">Warm</span>
+              <span class="chip active">Witty</span>
+              <span class="chip">Playful</span>
+              <span class="chip active">Direct</span>
+              <span class="chip">Authoritative</span>
+              <span class="chip">Calm</span>
+              <span class="chip">Bold</span>
+              <span class="chip">Technical</span>
+              <span class="chip">Conversational</span>
+              <span class="chip">Inspiring</span>
+              <span class="chip">Friendly</span>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 32px;">
+            <div class="field">
+              <label class="field-label">We sound like…</label>
+              <textarea class="textarea" data-tone-text placeholder="e.g., Confident but never arrogant. Plain language. Short sentences. Humor when it lands — never forced."></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label">We don't sound like…</label>
+              <textarea class="textarea" data-tone-text placeholder="e.g., Corporate jargon. 'Revolutionary'. 'Game-changing'. Long passive sentences. Anything that sounds like a press release."></textarea>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Sample phrases</span><span class="section-meta">3 minimum</span></div>
+            <p class="section-help">Write 3 sentences exactly as they'd appear on your homepage.</p>
+            <div class="sample-phrases">
+              <div class="sample-phrase"><span class="sample-phrase-num">1</span><input class="input" data-tone-text placeholder="Make a film today. Not a slide deck about making one." /></div>
+              <div class="sample-phrase"><span class="sample-phrase-num">2</span><input class="input" data-tone-text placeholder="Cinematic by default. Editable when it counts." /></div>
+              <div class="sample-phrase"><span class="sample-phrase-num">3</span><input class="input" data-tone-text placeholder="Built for the table where the next great film starts." /></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Vocabulary</span></div>
+            <div class="vocab-grid">
+              <div class="vocab-col">
+                <div class="vocab-col-head"><span class="badge do">✓</span> Words we use</div>
+                <div class="vocab-tags">
+                  <span class="vocab-tag">craft <span class="x">×</span></span>
+                  <span class="vocab-tag">cinematic <span class="x">×</span></span>
+                  <span class="vocab-tag">studio <span class="x">×</span></span>
+                  <span class="vocab-tag">honest <span class="x">×</span></span>
+                </div>
+                <input class="vocab-input" placeholder="Type and press Enter…" />
+              </div>
+              <div class="vocab-col">
+                <div class="vocab-col-head"><span class="badge dont">×</span> Words we avoid</div>
+                <div class="vocab-tags">
+                  <span class="vocab-tag">revolutionary <span class="x">×</span></span>
+                  <span class="vocab-tag">disrupt <span class="x">×</span></span>
+                  <span class="vocab-tag">leverage <span class="x">×</span></span>
+                  <span class="vocab-tag">synergy <span class="x">×</span></span>
+                </div>
+                <input class="vocab-input" placeholder="Type and press Enter…" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLORS -->
+        <section class="tab-panel" data-panel="colors">
+          <div class="panel-header">
+            <h1 class="panel-title">Colors</h1>
+            <p class="panel-desc">The palette the agent uses for every visual it generates. Add usage notes — they teach the agent <em>where</em> each color belongs.</p>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Brand</span></div>
+            <div class="color-grid" id="brand-colors">
+              <div class="color-card"><div class="color-swatch" style="background: #FF5A1F;"><input type="color" value="#FF5A1F" data-color /></div><div class="color-meta"><input class="color-name" value="Primary" /><div class="color-hex">#FF5A1F</div></div></div>
+              <div class="color-card"><div class="color-swatch" style="background: #0A0A0A;"><input type="color" value="#0A0A0A" data-color /></div><div class="color-meta"><input class="color-name" value="Secondary" /><div class="color-hex">#0A0A0A</div></div></div>
+              <div class="color-card empty"><div class="color-swatch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="color-meta"><div class="color-name" style="color: var(--text-4)">Accent</div><div class="color-hex">Click to add</div></div></div>
+              <div class="color-card empty"><div class="color-swatch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="color-meta"><div class="color-name" style="color: var(--text-4)">Add color</div><div class="color-hex">Optional</div></div></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Neutrals</span></div>
+            <div class="color-grid">
+              <div class="color-card"><div class="color-swatch" style="background: #FAFAFA; border-bottom: 1px solid var(--border);"><input type="color" value="#FAFAFA" data-color /></div><div class="color-meta"><input class="color-name" value="Background" /><div class="color-hex">#FAFAFA</div></div></div>
+              <div class="color-card"><div class="color-swatch" style="background: #FFFFFF; border-bottom: 1px solid var(--border);"><input type="color" value="#FFFFFF" data-color /></div><div class="color-meta"><input class="color-name" value="Surface" /><div class="color-hex">#FFFFFF</div></div></div>
+              <div class="color-card"><div class="color-swatch" style="background: #1A1A1A;"><input type="color" value="#1A1A1A" data-color /></div><div class="color-meta"><input class="color-name" value="Text" /><div class="color-hex">#1A1A1A</div></div></div>
+              <div class="color-card"><div class="color-swatch" style="background: #E5E5E5;"><input type="color" value="#E5E5E5" data-color /></div><div class="color-meta"><input class="color-name" value="Border" /><div class="color-hex">#E5E5E5</div></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TYPOGRAPHY -->
+        <section class="tab-panel" data-panel="typography">
+          <div class="panel-header">
+            <h1 class="panel-title">Typography</h1>
+            <p class="panel-desc">The type system the agent uses for any layout, asset, or document.</p>
+          </div>
+          <div class="section">
+            <div class="section-head"><span class="section-title">Headings</span></div>
+            <div class="type-card"><div class="type-sample type-display">The next great film starts here.</div><div class="type-meta"><strong>Display</strong><br>Inter · 700 · 48/1.1</div></div>
+            <div class="type-card"><div class="type-sample type-heading">Cinematic by default.</div><div class="type-meta"><strong>Heading</strong><br>Inter · 600 · 32/1.2</div></div>
+            <div class="type-card"><div class="type-sample type-subheading">Editable when it counts.</div><div class="type-meta"><strong>Subheading</strong><br>Inter · 600 · 20/1.3</div></div>
+          </div>
+          <div class="section">
+            <div class="section-head"><span class="section-title">Body &amp; UI</span></div>
+            <div class="type-card"><div class="type-sample type-body">Built for the table where the next great film starts. Run it on a laptop, ship it from a bedroom, premiere it from a phone.</div><div class="type-meta"><strong>Body</strong><br>Inter · 400 · 16/1.6</div></div>
+            <div class="type-card"><div class="type-sample type-caption">Available in 12 languages · Free 14-day trial · No card required</div><div class="type-meta"><strong>Caption</strong><br>Inter · 400 · 13/1.5</div></div>
+            <div class="type-card"><div class="type-sample type-button">Start a project</div><div class="type-meta"><strong>Button / UI</strong><br>Inter · 600 · 14/1.0</div></div>
+          </div>
+          <button class="add-btn">+ Add custom style</button>
+        </section>
+
+        <!-- LOGO -->
+        <section class="tab-panel" data-panel="logo">
+          <div class="panel-header">
+            <h1 class="panel-title">Logo</h1>
+            <p class="panel-desc">Every variant the agent might need to place — across light, dark, and small surfaces.</p>
+          </div>
+          <div class="section">
+            <div class="section-head"><span class="section-title">Variants</span></div>
+            <div class="logo-grid">
+              <div class="logo-slot bg-white"><div class="logo-slot-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="logo-slot-label">Primary</div><div class="logo-slot-sub">Full color · on light</div></div>
+              <div class="logo-slot bg-white"><div class="logo-slot-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="logo-slot-label">Monochrome</div><div class="logo-slot-sub">Black on light</div></div>
+              <div class="logo-slot bg-black"><div class="logo-slot-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="logo-slot-label">Reverse</div><div class="logo-slot-sub">White on dark</div></div>
+              <div class="logo-slot bg-checker"><div class="logo-slot-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="logo-slot-label">Symbol</div><div class="logo-slot-sub">Mark only · transparent</div></div>
+              <div class="logo-slot bg-white"><div class="logo-slot-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="logo-slot-label">Wordmark</div><div class="logo-slot-sub">Type only</div></div>
+              <div class="logo-slot bg-white"><div class="logo-slot-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="logo-slot-label">Favicon</div><div class="logo-slot-sub">App icon · 32px+</div></div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-head"><span class="section-title">Rules</span></div>
+            <div class="logo-rules">
+              <div class="rule-card"><div class="rule-card-title">Clear space</div><div class="rule-card-desc">Minimum padding around the logo, in multiples of the X-height.</div><div class="rule-input"><input type="number" value="1" step="0.5" min="0.5" /><span>× X-height</span></div></div>
+              <div class="rule-card"><div class="rule-card-title">Minimum size</div><div class="rule-card-desc">Smallest dimension the logo can appear at without losing legibility.</div><div class="rule-input"><input type="number" value="32" step="1" /><span>px</span></div></div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-card-title">Don't</div>
+              <div class="rule-card-desc">Behaviors the agent should never apply to the logo.</div>
+              <div class="donts-list">
+                <span class="dont-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>Recolor</span>
+                <span class="dont-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>Outline</span>
+                <span class="dont-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>Rotate</span>
+                <span class="dont-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>Drop shadow</span>
+                <span class="dont-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>Stretch / skew</span>
+                <span class="dont-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>Place on busy photo</span>
+                <span class="dont-chip" style="background: var(--bg); color: var(--text-3); border-style: dashed;">+ Add</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PHOTOGRAPHY -->
+        <section class="tab-panel" data-panel="photography">
+          <div class="panel-header">
+            <h1 class="panel-title">Photography</h1>
+            <p class="panel-desc">References and rules that shape every image the agent generates or sources.</p>
+          </div>
+          <div class="section">
+            <div class="section-head"><span class="section-title">Moodboard</span><span class="section-meta">6–24 images</span></div>
+            <div class="moodboard">
+              <div class="mood-tile has-image" style="background-image: linear-gradient(135deg, #FF5A1F, #FF9248);"></div>
+              <div class="mood-tile has-image" style="background-image: linear-gradient(135deg, #1A1A1A, #4A4A4A);"></div>
+              <div class="mood-tile has-image" style="background-image: linear-gradient(135deg, #F4E4D2, #D4A57A);"></div>
+              <div class="mood-tile has-image" style="background-image: linear-gradient(135deg, #2D1810, #6B3520);"></div>
+              <div class="mood-add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span class="mood-add-label">Add</span></div>
+              <div class="mood-tile"></div><div class="mood-tile"></div><div class="mood-tile"></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Style</span></div>
+            <div class="chip-group"><span class="chip-group-label">Lighting</span><div class="chip-row" data-photo-chips>
+              <span class="chip active">Natural</span><span class="chip">Studio</span><span class="chip active">Golden hour</span><span class="chip">High-contrast</span><span class="chip">Soft / overcast</span>
+            </div></div>
+            <div class="chip-group"><span class="chip-group-label">Mood</span><div class="chip-row" data-photo-chips>
+              <span class="chip active">Warm</span><span class="chip">Cool</span><span class="chip active">Editorial</span><span class="chip">Documentary</span><span class="chip">Cinematic</span><span class="chip">Playful</span><span class="chip">Quiet</span>
+            </div></div>
+            <div class="chip-group"><span class="chip-group-label">Composition</span><div class="chip-row" data-photo-chips>
+              <span class="chip">Centered</span><span class="chip active">Rule of thirds</span><span class="chip active">Negative space</span><span class="chip">Tight crop</span><span class="chip">Wide / environmental</span>
+            </div></div>
+            <div class="chip-group"><span class="chip-group-label">Color treatment</span><div class="chip-row" data-photo-chips>
+              <span class="chip active">Filmic / true color</span><span class="chip">Desaturated</span><span class="chip active">Warm-toned</span><span class="chip">Cool-toned</span><span class="chip">High-saturation</span>
+            </div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field"><label class="field-label">Subject matter</label><textarea class="textarea" data-photo-text placeholder="What appears in your photography? e.g., diverse people in real environments, our products in honest use, abstract textures inspired by film stock."></textarea></div>
+            <div class="field"><label class="field-label">Avoid</label><textarea class="textarea" data-photo-text placeholder="e.g., posed stock photography, white seamless backgrounds, heavy filters, generic boardroom scenes."></textarea></div>
+          </div>
+        </section>
+
+        <!-- SPACING & LAYOUT -->
+        <section class="tab-panel" data-panel="layout">
+          <div class="panel-header">
+            <h1 class="panel-title">Spacing &amp; Layout</h1>
+            <p class="panel-desc">How visuals are composed. Teaches the agent to lay out any asset — social posts, ads, emails, landing pages — the way your brand would.</p>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Composition style</span><span class="section-meta">Pick 1</span></div>
+            <p class="section-help">The overall posture of your layouts.</p>
+            <div class="preset-grid" data-group="composition" data-mode="single">
+              <div class="preset" data-value="centered"><div class="preset-thumb"><div class="lyt centered"><div class="b1"></div><div class="b2"></div><div class="b3"></div></div></div><div><div class="preset-name">Centered &amp; symmetric</div><div class="preset-desc">Classic, formal, balanced</div></div></div>
+              <div class="preset" data-value="left"><div class="preset-thumb"><div class="lyt left"><div class="b1"></div><div class="b2"></div><div class="b3"></div><div class="b4"></div></div></div><div><div class="preset-name">Left-aligned &amp; structured</div><div class="preset-desc">Editorial, calm, scannable</div></div></div>
+              <div class="preset" data-value="dynamic"><div class="preset-thumb"><div class="lyt dynamic"><span class="ds d1"></span><span class="ds d2"></span><span class="ds d3"></span></div></div><div><div class="preset-name">Off-center &amp; dynamic</div><div class="preset-desc">Energetic, modern, expressive</div></div></div>
+              <div class="preset" data-value="editorial"><div class="preset-thumb"><div class="lyt editorial"><div class="col"><div class="h"></div><div class="l full"></div><div class="l full"></div><div class="l short"></div></div><div class="col"><div class="h"></div><div class="l full"></div><div class="l full"></div><div class="l short"></div></div></div></div><div><div class="preset-name">Editorial / magazine</div><div class="preset-desc">Long-form, premium, considered</div></div></div>
+              <div class="preset" data-value="minimal"><div class="preset-thumb"><div class="lyt minimal"><span class="dot"></span></div></div><div><div class="preset-name">Minimal &amp; spacious</div><div class="preset-desc">Luxury, calm, confident</div></div></div>
+              <div class="preset" data-value="dense"><div class="preset-thumb"><div class="lyt dense"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span><span class="b b5"></span><span class="b b6"></span><span class="b b7"></span><span class="b b8"></span><span class="b b9"></span><span class="b b10"></span><span class="b b11"></span></div></div><div><div class="preset-name">Dense &amp; info-rich</div><div class="preset-desc">Practical, utilitarian, fast</div></div></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Whitespace</span><span class="section-meta">Pick 1</span></div>
+            <p class="section-help">How much breathing room to leave around content.</p>
+            <div class="preset-grid" data-group="whitespace" data-mode="single">
+              <div class="preset" data-value="generous"><div class="preset-thumb"><div class="lyt ws gen"><div class="inner"></div></div></div><div><div class="preset-name">Generous</div><div class="preset-desc">Luxury, premium, calm</div></div></div>
+              <div class="preset active" data-value="balanced"><div class="preset-thumb"><div class="lyt ws bal"><div class="inner"></div></div></div><div><div class="preset-name">Balanced</div><div class="preset-desc">Default for most brands</div></div></div>
+              <div class="preset" data-value="tight"><div class="preset-thumb"><div class="lyt ws tight"><div class="inner"></div></div></div><div><div class="preset-name">Tight</div><div class="preset-desc">Energetic, info-heavy</div></div></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Layout patterns</span><span class="section-meta">Pick any</span></div>
+            <p class="section-help">Compositional building blocks the agent can use when generating assets.</p>
+            <div class="preset-grid cols-4" data-group="patterns" data-mode="multi">
+              <div class="preset multi active" data-value="full-bleed"><div class="preset-thumb"><div class="lyt full-bleed"></div></div><div><div class="preset-name">Full-bleed</div><div class="preset-desc">Edge-to-edge image</div></div><span class="check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <div class="preset multi active" data-value="hero"><div class="preset-thumb"><div class="lyt hero"><div class="img"></div><div class="txt"><div class="b b1"></div><div class="b b2"></div></div></div></div><div><div class="preset-name">Hero + text</div><div class="preset-desc">Big image, copy below</div></div><span class="check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <div class="preset multi" data-value="image-cap"><div class="preset-thumb"><div class="lyt image-cap"><div class="img"></div><div class="text"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div><div><div class="preset-name">Image + caption</div><div class="preset-desc">Small image, text aside</div></div><span class="check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <div class="preset multi active" data-value="stacked"><div class="preset-thumb"><div class="lyt stacked"><div class="blk dark"></div><div class="blk"></div><div class="blk"></div></div></div><div><div class="preset-name">Stacked blocks</div><div class="preset-desc">One idea per section</div></div><span class="check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <div class="preset multi" data-value="grid"><div class="preset-thumb"><div class="lyt grid"><div class="cell dark"></div><div class="cell"></div><div class="cell"></div><div class="cell dark"></div></div></div><div><div class="preset-name">Grid of cards</div><div class="preset-desc">Multi-item display</div></div><span class="check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <div class="preset multi" data-value="split"><div class="preset-thumb"><div class="lyt split"><div class="left"></div><div class="right"><div class="b b1"></div><div class="b b2"></div></div></div></div><div><div class="preset-name">Side-by-side</div><div class="preset-desc">50/50 split</div></div><span class="check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <div class="preset multi" data-value="quote"><div class="preset-thumb"><div class="lyt quote"><span class="mark">"</span><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div><div><div class="preset-name">Quote pull-out</div><div class="preset-desc">Typography as the hero</div></div><span class="check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <div class="preset multi" data-value="framed"><div class="preset-thumb"><div class="lyt framed"><div class="frame"><div class="b b1"></div><div class="b b2"></div></div></div></div><div><div class="preset-name">Bordered / framed</div><div class="preset-desc">Content inside a frame</div></div><span class="check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span class="section-title">Custom rules</span><span class="section-meta">Optional</span></div>
+            <p class="section-help">Anything specific the agent should always or never do with layout?</p>
+            <textarea class="textarea" id="layout-custom" placeholder="e.g., Always reserve the lower third for the CTA. Never place copy on the right side of social posts — that's where the like button sits in feeds. Logo lockup goes top-left for emails, top-center for ads."></textarea>
+          </div>
+
+          <div class="preview-rail">
+            <div class="preview-rail-head">How the agent will read this</div>
+            <p class="preview-rail-text" id="layout-preview">
+              Lay out assets in a <strong>balanced</strong> way with <strong>balanced whitespace</strong>. Prefer <strong>full-bleed</strong>, <strong>hero + text</strong>, and <strong>stacked blocks</strong> when composing.
+            </p>
+          </div>
+        </section>
+
+        <!-- DO'S & DON'TS -->
+        <section class="tab-panel" data-panel="rules">
+          <div class="panel-header">
+            <h1 class="panel-title">Do's &amp; Don'ts</h1>
+            <p class="panel-desc">Hard rules the agent should always or never follow. Each rule is one line — short, specific, enforceable.</p>
+          </div>
+
+          <div class="filter-chips">
+            <span class="filter-chip active">All · 6</span>
+            <span class="filter-chip">✓ Do · 3</span>
+            <span class="filter-chip">× Don't · 3</span>
+            <span class="filter-chip">Visual</span>
+            <span class="filter-chip">Voice</span>
+            <span class="filter-chip">Logo</span>
+            <span class="filter-chip">Color</span>
+          </div>
+
+          <div class="rule-builder">
+            <div class="rule-row"><div class="rule-strip"></div><div class="rule-row-body"><select class="rule-type-select do"><option>Do</option><option>Don't</option></select><span class="rule-cat">Visual</span><input class="rule-text" value="Always leave clear space around the logo equal to its X-height." /></div></div>
+            <div class="rule-row dont"><div class="rule-strip"></div><div class="rule-row-body"><select class="rule-type-select dont"><option selected>Don't</option><option>Do</option></select><span class="rule-cat">Color</span><input class="rule-text" value="Never place the primary color on yellow or red backgrounds." /></div></div>
+            <div class="rule-row"><div class="rule-strip"></div><div class="rule-row-body"><select class="rule-type-select do"><option>Do</option><option>Don't</option></select><span class="rule-cat">Voice</span><input class="rule-text" value="Open emails with the recipient's first name, never 'Dear customer'." /></div></div>
+            <div class="rule-row dont"><div class="rule-strip"></div><div class="rule-row-body"><select class="rule-type-select dont"><option selected>Don't</option><option>Do</option></select><span class="rule-cat">Voice</span><input class="rule-text" value="Avoid words like 'revolutionary', 'disrupt', or 'game-changing'." /></div></div>
+            <div class="rule-row"><div class="rule-strip"></div><div class="rule-row-body"><select class="rule-type-select do"><option>Do</option><option>Don't</option></select><span class="rule-cat">Photography</span><input class="rule-text" value="Show real people in real environments, not posed stock." /></div></div>
+            <div class="rule-row dont"><div class="rule-strip"></div><div class="rule-row-body"><select class="rule-type-select dont"><option selected>Don't</option><option>Do</option></select><span class="rule-cat">Logo</span><input class="rule-text" value="Never apply effects (shadows, gradients, outlines) to the logo." /></div></div>
+          </div>
+
+          <button class="add-btn">+ Add rule</button>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  // === TAB SWITCHING ===
+  const navItems = document.querySelectorAll('.nav-item');
+  const panels = document.querySelectorAll('.tab-panel');
+  const overviewCards = document.querySelectorAll('.overview-card');
+
+  function switchTab(tab) {
+    navItems.forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
+    document.querySelector('.content').scrollTop = 0;
+  }
+  navItems.forEach(item => item.addEventListener('click', () => switchTab(item.dataset.tab)));
+  overviewCards.forEach(c => c.addEventListener('click', () => switchTab(c.dataset.goto)));
+
+  // === KIT NAME → BREADCRUMB ===
+  const kitName = document.getElementById('kit-name');
+  const bcName = document.getElementById('bc-name');
+  kitName.addEventListener('input', e => {
+    bcName.textContent = e.target.value || 'Untitled Kit';
+    showSaving();
+  });
+
+  // === AUTOSAVE INDICATOR ===
+  const saveDot = document.getElementById('save-dot');
+  const saveText = document.getElementById('save-text');
+  let saveTimer;
+  function showSaving() {
+    saveDot.classList.add('saving');
+    saveText.textContent = 'Saving…';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      saveDot.classList.remove('saving');
+      saveText.textContent = 'Saved';
+    }, 600);
+  }
+  document.addEventListener('input', e => {
+    if (e.target.matches('input, textarea')) showSaving();
+  });
+
+  // === GENERIC CHIP TOGGLES (tone, photo) ===
+  document.querySelectorAll('#tone-chips, [data-photo-chips]').forEach(group => {
+    group.addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      chip.classList.toggle('active');
+      showSaving();
+      updateAllConfidence();
+    });
+  });
+
+  // === MISSION VALUE CHIPS ===
+  const valueChips = document.getElementById('value-chips');
+  const customInput = document.getElementById('custom-input');
+  const valueCountNum = document.getElementById('value-count-num');
+  const valueCountFill = document.getElementById('value-count-fill');
+  const valueCountMsg = document.getElementById('value-count-msg');
+  const valueCountRow = document.getElementById('value-count-row');
+
+  function updateValueCount() {
+    const active = valueChips.querySelectorAll('.chip.active').length;
+    valueCountNum.textContent = active;
+    const pct = Math.min((active / 5) * 100, 100);
+    valueCountFill.style.width = pct + '%';
+    valueCountFill.classList.remove('weak', 'strong');
+    valueCountRow.classList.remove('ok', 'warn');
+    if (active === 0) valueCountMsg.textContent = 'Pick at least 3';
+    else if (active < 3) {
+      valueCountMsg.textContent = `Pick ${3 - active} more`;
+      valueCountFill.classList.add('weak');
+      valueCountRow.classList.add('warn');
+    } else if (active <= 5) {
+      valueCountMsg.textContent = 'Looks good';
+      valueCountFill.classList.add('strong');
+      valueCountRow.classList.add('ok');
+    } else {
+      valueCountMsg.textContent = 'Try to keep it under 5';
+      valueCountFill.classList.add('weak');
+      valueCountRow.classList.add('warn');
+    }
+    updateAllConfidence();
+  }
+
+  valueChips.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    if (e.target.closest('.chip-x')) {
+      chip.remove();
+      updateValueCount();
+      showSaving();
+      return;
+    }
+    chip.classList.toggle('active');
+    updateValueCount();
+    showSaving();
+  });
+
+  customInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const value = customInput.value.trim();
+      if (!value) return;
+      const existing = [...valueChips.querySelectorAll('.chip')].find(
+        c => c.textContent.trim().toLowerCase() === value.toLowerCase()
+      );
+      if (existing) {
+        if (!existing.classList.contains('active')) {
+          existing.classList.add('active', 'just-added');
+          existing.addEventListener('animationend', () => existing.classList.remove('just-added'), { once: true });
+        }
+        customInput.value = '';
+        updateValueCount();
+        showSaving();
+        return;
+      }
+      const chip = document.createElement('span');
+      chip.className = 'chip active custom just-added';
+      chip.dataset.value = value;
+      chip.innerHTML = `${value}<span class="chip-x"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>`;
+      chip.addEventListener('animationend', () => chip.classList.remove('just-added'), { once: true });
+      valueChips.appendChild(chip);
+      customInput.value = '';
+      updateValueCount();
+      showSaving();
+    }
+  });
+
+  // === FILTER CHIPS (rules) ===
+  document.querySelectorAll('.filter-chip').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+
+  // === COLOR PICKERS ===
+  document.querySelectorAll('[data-color]').forEach(input => {
+    input.addEventListener('input', e => {
+      const card = e.target.closest('.color-card');
+      const swatch = card.querySelector('.color-swatch');
+      const hex = card.querySelector('.color-hex');
+      swatch.style.background = e.target.value;
+      hex.textContent = e.target.value.toUpperCase();
+      showSaving();
+      updateAllConfidence();
+    });
+  });
+
+  // === VOCAB TAGS ===
+  document.querySelectorAll('.vocab-input').forEach(input => {
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        const tags = e.target.previousElementSibling;
+        const tag = document.createElement('span');
+        tag.className = 'vocab-tag';
+        tag.innerHTML = `${e.target.value.trim()} <span class="x">×</span>`;
+        tag.querySelector('.x').addEventListener('click', () => { tag.remove(); updateAllConfidence(); });
+        tags.appendChild(tag);
+        e.target.value = '';
+        showSaving();
+        updateAllConfidence();
+      }
+    });
+  });
+  document.querySelectorAll('.vocab-tag .x').forEach(x => {
+    x.addEventListener('click', e => { e.target.closest('.vocab-tag').remove(); showSaving(); updateAllConfidence(); });
+  });
+
+  // === RULE TYPE SELECT (Do/Don't strip color sync) ===
+  document.querySelectorAll('.rule-type-select').forEach(sel => {
+    sel.addEventListener('change', e => {
+      const isDont = e.target.value === "Don't";
+      const row = e.target.closest('.rule-row');
+      sel.classList.toggle('dont', isDont);
+      sel.classList.toggle('do', !isDont);
+      row.classList.toggle('dont', isDont);
+    });
+  });
+
+  // === SPACING & LAYOUT PRESETS ===
+  document.querySelectorAll('.preset-grid').forEach(grid => {
+    const mode = grid.dataset.mode;
+    grid.addEventListener('click', e => {
+      const preset = e.target.closest('.preset');
+      if (!preset) return;
+      if (mode === 'single') {
+        grid.querySelectorAll('.preset').forEach(p => p.classList.remove('active'));
+        preset.classList.add('active');
+      } else {
+        preset.classList.toggle('active');
+      }
+      showSaving();
+      updateLayoutPreview();
+      updateAllConfidence();
+    });
+  });
+
+  function updateLayoutPreview() {
+    const previewEl = document.getElementById('layout-preview');
+    if (!previewEl) return;
+    const composition = document.querySelector('[data-group="composition"] .preset.active');
+    const whitespace = document.querySelector('[data-group="whitespace"] .preset.active');
+    const patterns = document.querySelectorAll('[data-group="patterns"] .preset.active');
+
+    const compName = composition ? composition.querySelector('.preset-name').textContent.toLowerCase() : '— not set —';
+    const wsName = whitespace ? whitespace.querySelector('.preset-name').textContent.toLowerCase() : '— not set —';
+    let patNames = [...patterns].map(p => p.querySelector('.preset-name').textContent.toLowerCase());
+
+    let patStr = '— pick at least one —';
+    if (patNames.length === 1) patStr = `<strong>${patNames[0]}</strong>`;
+    else if (patNames.length === 2) patStr = `<strong>${patNames[0]}</strong> and <strong>${patNames[1]}</strong>`;
+    else if (patNames.length > 2) {
+      const last = patNames[patNames.length - 1];
+      const rest = patNames.slice(0, -1);
+      patStr = rest.map(n => `<strong>${n}</strong>`).join(', ') + `, and <strong>${last}</strong>`;
+    }
+    previewEl.innerHTML = `Lay out assets in a <strong>${compName}</strong> way with <strong>${wsName} whitespace</strong>. Prefer ${patStr} when composing.`;
+  }
+
+  // === CONFIDENCE CALCULATIONS ===
+  function setDot(tab, level) {
+    const dots = document.querySelectorAll(`[data-tab-dot="${tab}"]`);
+    dots.forEach(d => {
+      d.classList.remove('weak', 'strong');
+      if (level === 'strong') d.classList.add('strong');
+      else if (level === 'weak') d.classList.add('weak');
+    });
+  }
+
+  function setOverviewCard(tab, level, label, pct) {
+    const card = document.querySelector(`.overview-card[data-card="${tab}"]`);
+    if (!card) return;
+    const fill = card.querySelector('.conf-fill');
+    const lab = card.querySelector('.conf-label');
+    fill.classList.remove('weak', 'strong');
+    lab.classList.remove('weak', 'strong');
+    fill.style.width = pct + '%';
+    if (level === 'strong') { fill.classList.add('strong'); lab.classList.add('strong'); }
+    else if (level === 'weak') { fill.classList.add('weak'); lab.classList.add('weak'); }
+    lab.textContent = label;
+  }
+
+  function levelFromScore(score) {
+    if (score >= 0.8) return 'strong';
+    if (score >= 0.2) return 'weak';
+    return 'empty';
+  }
+  function labelFromLevel(level) {
+    if (level === 'strong') return 'Strong';
+    if (level === 'weak') return 'Weak';
+    return 'Empty';
+  }
+
+  function updateAllConfidence() {
+    let totalScore = 0;
+    let totalWeight = 0;
+
+    // 1. Mission
+    const missionLen = (document.getElementById('f-mission').value || '').trim().length;
+    const valueCount = valueChips.querySelectorAll('.chip.active').length;
+    const missionScore = (missionLen >= 50 ? 1 : missionLen / 50 * 0.6) * 0.5
+                       + (Math.min(valueCount, 3) / 3) * 0.5;
+    const missionLevel = levelFromScore(missionScore);
+    setDot('mission', missionLevel);
+    setOverviewCard('mission', missionLevel, labelFromLevel(missionLevel), missionScore * 100);
+    totalScore += missionScore; totalWeight += 1;
+
+    // 2. Tone
+    const toneActive = document.querySelectorAll('#tone-chips .chip.active').length;
+    const toneFilled = [...document.querySelectorAll('[data-tone-text]')].filter(i => i.value.trim().length > 5).length;
+    const toneScore = (Math.min(toneActive, 3) / 3) * 0.5 + (toneFilled / 5) * 0.5;
+    const toneLevel = levelFromScore(toneScore);
+    setDot('tone', toneLevel);
+    setOverviewCard('tone', toneLevel, labelFromLevel(toneLevel), toneScore * 100);
+    totalScore += toneScore; totalWeight += 1;
+
+    // 4. Colors — count non-default brand colors
+    const brandColors = document.querySelectorAll('#brand-colors .color-card:not(.empty)').length;
+    const colorsScore = Math.min(brandColors, 3) / 3;
+    const colorsLevel = levelFromScore(colorsScore);
+    setDot('colors', colorsLevel);
+    setOverviewCard('colors', colorsLevel, labelFromLevel(colorsLevel), colorsScore * 100);
+    totalScore += colorsScore; totalWeight += 1;
+
+    // 5. Typography — pre-seeded; treat as weak/strong by default
+    setDot('typography', 'weak');
+    setOverviewCard('typography', 'weak', 'Weak', 35);
+    totalScore += 0.35; totalWeight += 1;
+
+    // 6. Logo (no uploads simulated → empty)
+    setDot('logo', 'empty');
+    setOverviewCard('logo', 'empty', 'Empty', 0);
+    totalWeight += 1;
+
+    // 7. Photography
+    const photoChips = document.querySelectorAll('[data-photo-chips] .chip.active').length;
+    const photoText = [...document.querySelectorAll('[data-photo-text]')].filter(i => i.value.trim().length > 5).length;
+    const photoScore = (Math.min(photoChips, 6) / 6) * 0.6 + (photoText / 2) * 0.4;
+    const photoLevel = levelFromScore(photoScore);
+    setDot('photography', photoLevel);
+    setOverviewCard('photography', photoLevel, labelFromLevel(photoLevel), photoScore * 100);
+    totalScore += photoScore; totalWeight += 1;
+
+    // 8. Layout
+    const compChosen = document.querySelector('[data-group="composition"] .preset.active') ? 1 : 0;
+    const wsChosen = document.querySelector('[data-group="whitespace"] .preset.active') ? 1 : 0;
+    const patternCount = document.querySelectorAll('[data-group="patterns"] .preset.active').length;
+    const layoutScore = compChosen * 0.4 + wsChosen * 0.3 + (Math.min(patternCount, 3) / 3) * 0.3;
+    const layoutLevel = levelFromScore(layoutScore);
+    setDot('layout', layoutLevel);
+    setOverviewCard('layout', layoutLevel, labelFromLevel(layoutLevel), layoutScore * 100);
+    totalScore += layoutScore; totalWeight += 1;
+
+    // 9. Rules — pre-seeded
+    setDot('rules', 'weak');
+    setOverviewCard('rules', 'weak', 'Weak', 60);
+    totalScore += 0.6; totalWeight += 1;
+
+    // Overall
+    const overallPct = Math.round((totalScore / totalWeight) * 100);
+    document.getElementById('overall-fill').style.width = overallPct + '%';
+    document.getElementById('overall-value').textContent = overallPct + '%';
+
+    // Overview tab dot follows overall
+    setDot('overview', levelFromScore(overallPct / 100));
+  }
+
+  // === LISTEN TO ALL FIELD INPUTS ===
+  document.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', updateAllConfidence);
+  });
+
+  // === INITIAL STATE ===
+  updateValueCount();
+  updateLayoutPreview();
+  updateAllConfidence();
+</script>
+</body>
+</html>
